@@ -1,0 +1,49 @@
+{
+  "name": "lova-beauty-gestion",
+  "productName": "Lova Beauty Gestion",
+  "version": "1.0.0",
+  "description": "Logiciel de gestion de boutique Lova Beauty",
+  "main": "main.js",
+  "author": { "name": "Pathylgo Space", "email": "babaroamba@gmail.com" },
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/infoemploiclau-rgb/lova-beauty-gestion.git" },
+  "scripts": {
+    "prepare-assets": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis --x64 --publish never",
+    "release": "node prepare.js && electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": { "electron-updater": "6.8.11" },
+  "devDependencies": { "electron": "45.7.0", "electron-builder": "26.18.0", "jimp": "0.22.12" },
+  "build": {
+    "appId": "com.pathylgospace.lovabeauty",
+    "productName": "Lova Beauty Gestion",
+    "copyright": "Copyright © 2026 Pathylgo Space — Cheick Mohamed SINI",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "app/index.html", "app/icon.png"],
+    "asar": true,
+    "electronLanguages": ["fr", "en-US"],
+    "publish": [{ "provider": "github", "owner": "infoemploiclau-rgb", "repo": "lova-beauty-gestion", "releaseType": "release" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "executableName": "LovaBeautyGestion",
+      "legalTrademarks": "Lova Beauty"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lova Beauty Gestion",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Lova Beauty Gestion",
+      "installerLanguages": ["fr_FR"],
+      "language": "1036",
+      "artifactName": "Lova-Beauty-Gestion-Setup-${version}.exe"
+    }
+  }
+}

@@ -6,7 +6,8 @@ const Jimp = require('jimp');
 
 (async () => {
   const logoB64 = fs.readFileSync(path.join(__dirname, 'assets', 'logo.jpg.b64'), 'utf8').trim();
-  const src = fs.readFileSync(path.join(__dirname, 'app', 'index.src.html'), 'utf8');
+  const srcDir = path.join(__dirname, 'app', 'src');
+  const src = fs.readdirSync(srcDir).filter(n => /^part\d+\.html$/.test(n)).sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4))).map(n => fs.readFileSync(path.join(srcDir, n), 'utf8')).join('');
   fs.writeFileSync(path.join(__dirname, 'app', 'index.html'), src.replace('__LOGO__', 'data:image/jpeg;base64,' + logoB64));
   // Icône : la robe du logo, centrée sur fond sombre
   const logo = await Jimp.read(Buffer.from(logoB64, 'base64'));
